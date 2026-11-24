@@ -50,11 +50,16 @@ const BACK = [
 
 const MIRROR = "translate(200 0) scale(-1 1)"
 
-function Figure({ title, muscles, intensity, selected, onSelect }) {
+// Heat scale: the least worked muscle is a faint tint, the most worked full accent.
+const MIN_ALPHA = 0.12
+const heatFill = (v) => `rgb(var(--accent) / ${MIN_ALPHA + (1 - MIN_ALPHA) * Math.min(1, v)})`
+export const HEAT_GRADIENT = `linear-gradient(to right, ${heatFill(0)}, ${heatFill(1)})`
+
+function Figure({ title, muscles, intensity, sets, selected, onSelect }) {
   const fillFor = (id) => {
     const v = intensity[id] || 0
     if (!v) return "rgb(var(--line))"
-    return `rgb(var(--accent) / ${0.35 + 0.65 * Math.min(1, v)})`
+    return heatFill(v)
   }
   const part = (side) =>
     muscles.map(([id, d]) => (
@@ -67,7 +72,7 @@ function Figure({ title, muscles, intensity, selected, onSelect }) {
         className="cursor-pointer transition-[fill] duration-500 hover:brightness-125"
         onClick={() => onSelect(selected === id ? null : id)}
       >
-        <title>{MUSCLE_LABEL[id]}</title>
+        <title>{`${MUSCLE_LABEL[id]} · ${sets[id] || 0} ${sets[id] === 1 ? "set" : "sets"}`}</title>
       </path>
     ))
   const silhouette = (
@@ -94,12 +99,13 @@ function Figure({ title, muscles, intensity, selected, onSelect }) {
   )
 }
 
-/** intensity: { muscleId: 0..1 }. Clicking a muscle calls onSelect(id | null). */
-export default function BodyMap({ intensity, selected, onSelect }) {
+/** intensity: { muscleId: 0..1 }, sets: { muscleId: count } for hover. Clicking a muscle calls onSelect(id | null). */
+export default function BodyMap({ intensity, sets = {}, selected, onSelect }) {
+  const props = { intensity, sets, selected, onSelect }
   return (
     <div className="flex flex-1 items-center gap-2">
-      <Figure title="Front" muscles={FRONT} intensity={intensity} selected={selected} onSelect={onSelect} />
-      <Figure title="Back" muscles={BACK} intensity={intensity} selected={selected} onSelect={onSelect} />
+      <Figure title="Front" muscles={FRONT} {...props} />
+      <Figure title="Back" muscles={BACK} {...props} />
     </div>
   )
 }

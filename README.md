@@ -44,7 +44,7 @@ It started as two separate extensions: Hydration Hero (a water tracker) and a ha
 
 ### 💪 Exercise
 - Log exercises with sets, reps and weight (kg or lb)
-- Front and back male muscle map that highlights the muscles you worked today or over the last 7 days, shaded by sets
+- Front and back male muscle map as a heat map (today or all time): the most trained muscles glow brightest and the least trained fade out, so gaps stand out
 - 60+ built-in exercises that fill in their muscle groups automatically; your own exercises are remembered
 - Click a muscle to filter your history, and re-log a past exercise in one click
 - A Favourites / History / Stats switch beside the log form keeps it compact

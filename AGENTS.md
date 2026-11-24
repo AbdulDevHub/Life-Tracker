@@ -17,6 +17,8 @@ React 18, Vite 5, Tailwind CSS 3 (CSS-variable colours), React Icons (`react-ico
 Verify: pnpm lint && pnpm test
 Verify-full: pnpm build
 
+- After finishing any change, always run `pnpm build` so the user can reload the unpacked extension and see it in their browser.
+
 ## Conventions
 - All data lives in `chrome.storage.local` under `lt.habits`, `lt.water`, `lt.exercise`, `lt.settings`; read/write only through `useStored()` (`src/lib/useStore.js`). Outside the extension it falls back to localStorage.
 - Keep pure logic (dates, streaks, import) out of components so Vitest can cover it; React components stay in `features/<tab>/`.

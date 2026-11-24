@@ -7,14 +7,11 @@ import { KEYS } from "../../lib/storage"
 import { useStored } from "../../lib/useStore"
 import { cx, toast } from "../../lib/util"
 import { newId } from "../habits/habitLogic"
-import BodyMap from "./BodyMap"
+import BodyMap, { HEAT_GRADIENT } from "./BodyMap"
 import ExerciseStats from "./ExerciseStats"
 import { EXERCISES, MUSCLE_LABEL, MUSCLES } from "./catalog"
 import { favoriteValues, isFavorite, toggleFavorite } from "./favorites"
-
-const RANGE = { today: 1, week: 7 }
-// Sets per muscle that count as "fully worked" for the shading.
-const FULL_SETS = { today: 6, week: 15 }
+import { muscleHeat, setsByMuscle } from "./heat"
 
 const emptyForm = { name: "", muscles: [], sets: "3", reps: "10", weight: "" }
 
@@ -42,21 +39,11 @@ export default function ExerciseTab({ isFull }) {
     return map
   }, [ex.entries])
 
-  const setsByMuscle = useMemo(() => {
-    const from = dayKey(addDays(parseDay(today), -(RANGE[range] - 1)))
-    const out = {}
-    for (const e of ex.entries) {
-      if (e.day < from || e.day > today) continue
-      for (const m of e.muscles) out[m] = (out[m] || 0) + (Number(e.sets) || 1)
-    }
-    return out
-  }, [ex.entries, range, today])
-
-  const intensity = useMemo(() => {
-    const out = {}
-    for (const [m, s] of Object.entries(setsByMuscle)) out[m] = Math.max(0.35, s / FULL_SETS[range])
-    return out
-  }, [setsByMuscle, range])
+  const muscleSets = useMemo(
+    () => setsByMuscle(ex.entries, range === "today" ? today : null, today),
+    [ex.entries, range, today],
+  )
+  const intensity = useMemo(() => muscleHeat(muscleSets), [muscleSets])
 
   const onName = (name) => {
     const match = known[name] || known[Object.keys(known).find((k) => k.toLowerCase() === name.trim().toLowerCase())]
@@ -139,8 +126,6 @@ export default function ExerciseTab({ isFull }) {
   }
   const shownGroups = showAll ? groups : groups.slice(0, 10)
 
-  const worked = Object.entries(setsByMuscle).sort((a, b) => b[1] - a[1])
-
   if (!loaded) return null
 
   return (
@@ -153,32 +138,22 @@ export default function ExerciseTab({ isFull }) {
             onChange={setRange}
             options={[
               { value: "today", label: "Today" },
-              { value: "week", label: "7 days" },
+              { value: "all", label: "All" },
             ]}
           />
         </div>
-        <BodyMap intensity={intensity} selected={selected} onSelect={setSelected} />
-        <div className="flex min-h-[26px] flex-wrap gap-1">
-          {worked.length === 0 ? (
-            <p className="w-full text-center text-xs text-muted">
-              {range === "today" ? "Nothing logged today yet." : "Nothing logged in the last 7 days."}
-            </p>
-          ) : (
-            worked.map(([m, s]) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setSelected(selected === m ? null : m)}
-                className={cx(
-                  "rounded-full px-2 py-0.5 text-[11px] font-semibold transition",
-                  selected === m ? "bg-accent text-white" : "bg-accent/15 text-accent hover:bg-accent/25",
-                )}
-              >
-                {MUSCLE_LABEL[m]} · {s} {s === 1 ? "set" : "sets"}
-              </button>
-            ))
-          )}
-        </div>
+        <BodyMap intensity={intensity} sets={muscleSets} selected={selected} onSelect={setSelected} />
+        {Object.keys(muscleSets).length === 0 ? (
+          <p className="text-center text-xs text-muted">
+            {range === "today" ? "Nothing logged today yet." : "Nothing logged yet."}
+          </p>
+        ) : (
+          <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+            <span>Least</span>
+            <span className="h-2 w-24 rounded-full" style={{ background: HEAT_GRADIENT }} />
+            <span>Most</span>
+          </div>
+        )}
         {todayCount > 0 && (
           <button
             type="button"

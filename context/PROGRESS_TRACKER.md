@@ -8,7 +8,7 @@ Update "Current state", "In progress" and "Next steps" after meaningful work, an
 - Landscape popup (800 px wide, height follows content).
 - Habits: month grid (habits × days), month/week/today rings, active-streaks panel, streak badges (7/21/30/66/100, earned from best streak, shown in the editor and on Active Streaks rows), editor (rename, colour, reorder, remove from month onward).
 - Water: progress tank, glass presets + custom, today log with delete, 7-day chart, 3 AM rollover, goal editing.
-- Exercise: front/back SVG muscle map (today / 7 days), log form with a 60+ exercise catalogue, history grouped by day with filter and re-log, Favourites / History / Stats toggle (week/month/year totals, sets chart, top exercises; logic in `features/exercise/stats.js`), reset today, favourite exercises (one-click log using the latest values).
+- Exercise: front/back SVG muscle heat map (Today / All time; shade = sets relative to the most-worked muscle, logic in `features/exercise/heat.js`; hover shows set count), log form with a 60+ exercise catalogue, history grouped by day with filter and re-log, Favourites / History / Stats toggle (week/month/year totals, sets chart, top exercises; logic in `features/exercise/stats.js`), reset today, favourite exercises (one-click log using the latest values).
 - Settings: theme, toolbar badge, habit/water reminders, kg/lb, JSON backup export/import (merge or replace), reset.
 - Service worker: badge = habits left today; alarms for reminders.
 
@@ -21,6 +21,9 @@ Update "Current state", "In progress" and "Next steps" after meaningful work, an
 - Ideas the user may pick: sleep tab, mood/journal tab, focus timer, weekly review; exercise personal records, rest timer, workout templates.
 
 ## Session log
+### 2026-11-24
+- Muscle map: removed the per-muscle set tags; range toggle is now Today / All (all time, every set equal). Shading is a relative heat map (dim → bright orange, least → most worked) with a Least–Most legend, so lacking muscles stand out.
+
 ### 2026-11-19
 - Exercise: body map enlarged (viewBox cropped to the figure, fills the left card), Favourites/History switch centred, "Reset today" button (click twice) clears today's entries.
 - Removed the header light/dark toggle; theme lives only in Settings.
