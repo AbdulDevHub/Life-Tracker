@@ -21,6 +21,9 @@ Update "Current state", "In progress" and "Next steps" after meaningful work, an
 - Ideas the user may pick: sleep tab, mood/journal tab, focus timer, weekly review; exercise personal records, rest timer, workout templates.
 
 ## Session log
+### 2026-12-05
+- Archer push-up no longer lists abs (catalogue). Added one-time data fixes (`features/exercise/fixes.js`, recorded in `exercise.fixes`); the first strips abs from past Archer push-up entries and favourites.
+
 ### 2026-11-24
 - Muscle map: removed the per-muscle set tags; range toggle is now Today / All (all time, every set equal). Shading is a relative heat map (dim → bright orange, least → most worked) with a Least–Most legend, so lacking muscles stand out.
 

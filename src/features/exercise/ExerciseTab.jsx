@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { LuCheck, LuDumbbell, LuPlus, LuRotateCcw, LuStar, LuX } from "react-icons/lu"
 import { Button, Card, EmptyState, Segmented } from "../../components/ui"
 import { addDays, dayKey, parseDay } from "../../lib/dates"
@@ -10,6 +10,7 @@ import { newId } from "../habits/habitLogic"
 import BodyMap, { HEAT_GRADIENT } from "./BodyMap"
 import ExerciseStats from "./ExerciseStats"
 import { EXERCISES, MUSCLE_LABEL, MUSCLES } from "./catalog"
+import { applyFixes } from "./fixes"
 import { favoriteValues, isFavorite, toggleFavorite } from "./favorites"
 import { muscleHeat, setsByMuscle } from "./heat"
 
@@ -30,6 +31,11 @@ export default function ExerciseTab({ isFull }) {
   const [editMuscles, setEditMuscles] = useState(false)
   const [view, setView] = useState("favorites")
   const [confirmReset, setConfirmReset] = useState(false)
+
+  // Apply one-time data fixes (e.g. old catalogue muscles) once storage has loaded.
+  useEffect(() => {
+    if (loaded && applyFixes(ex)) setEx((x) => applyFixes(x) || x)
+  }, [loaded, ex, setEx])
   const today = dayKey()
 
   // Past exercise names (with their last-used muscles) come first in suggestions.

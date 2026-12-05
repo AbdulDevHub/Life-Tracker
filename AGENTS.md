@@ -23,6 +23,7 @@ Verify-full: pnpm build
 - All data lives in `chrome.storage.local` under `lt.habits`, `lt.water`, `lt.exercise`, `lt.settings`; read/write only through `useStored()` (`src/lib/useStore.js`). Outside the extension it falls back to localStorage.
 - Keep pure logic (dates, streaks, import) out of components so Vitest can cover it; React components stay in `features/<tab>/`.
 - Changing a storage shape: bump `SCHEMA_VERSION` in `src/lib/defaults.js` and keep `parseImport` able to read older backups.
+- Logged exercise entries and favourites store their own `muscles` copy; editing `catalog.js` only affects new logs. To correct stored data, add a one-time fix in `features/exercise/fixes.js` (tracked in `exercise.fixes`).
 - `public/background.js` is plain JS copied as-is (not bundled). It duplicates `habitsForMonth`/`waterDayKey` logic; keep both in sync.
 - Colours come from CSS variables in `src/index.css`; per-tab accent via `--accent` (see `context/UI_TOKENS.md`).
 - Popup is 800 px wide (Chrome max) and its height follows content up to 600 px; Water and Exercise use a fixed 424 px three-column body. Check every UI change at that size.

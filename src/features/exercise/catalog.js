@@ -30,7 +30,7 @@ export const EXERCISES = {
   "Chest fly": ["chest", "frontDelts"],
   "Cable crossover": ["chest", "frontDelts"],
   "Push-up": ["chest", "frontDelts", "triceps", "abs"],
-  "Archer push-up": ["chest", "frontDelts", "triceps", "abs"],
+  "Archer push-up": ["chest", "frontDelts", "triceps"],
   "Dips": ["chest", "triceps", "frontDelts"],
   "Overhead press": ["frontDelts", "sideDelts", "triceps", "traps"],
   "Dumbbell shoulder press": ["frontDelts", "sideDelts", "triceps"],
