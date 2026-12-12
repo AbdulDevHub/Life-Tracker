@@ -1,10 +1,10 @@
 # 📊 Life Tracker: Habit, Water and Workout Tracker Chrome Extension
 
-<img src="docs/social-preview.png" alt="Life Tracker: habits, water and workouts in one Chrome extension" width="100%">
+<img src=".github/readme-header.webp" alt="Life Tracker: habits, water and workouts in one Chrome extension" width="100%">
 
-[![Download](https://img.shields.io/badge/download-extension-4285F4?logo=googlechrome&logoColor=white&style=for-the-badge)](https://github.com/AbdulDevHub/Life-Tracker/releases/latest)
-[![Latest Release](https://img.shields.io/github/v/release/AbdulDevHub/Life-Tracker?style=for-the-badge)](https://github.com/AbdulDevHub/Life-Tracker/releases/latest)
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-blue?style=for-the-badge)](LICENSE.md)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/download-extension.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=googlechrome"><img src="https://shieldcn.dev/badge/download-extension.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=googlechrome" alt="Download"></picture>](https://github.com/AbdulDevHub/Life-Tracker/releases/latest)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/AbdulDevHub/Life-Tracker/release.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=ri:LuTag"><img src="https://shieldcn.dev/github/AbdulDevHub/Life-Tracker/release.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=ri:LuTag" alt="Latest Release"></picture>](https://github.com/AbdulDevHub/Life-Tracker/releases/latest)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-CC%20BY--NC%204.0.svg?variant=secondary&amp;split=true&amp;mode=dark&amp;logo=ri:LuScale"><img src="https://shieldcn.dev/badge/license-CC%20BY--NC%204.0.svg?variant=secondary&amp;split=true&amp;mode=light&amp;logo=ri:LuScale" alt="License: CC BY-NC 4.0"></picture>](LICENSE.md)
 
 ---
 
