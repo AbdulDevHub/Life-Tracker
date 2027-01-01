@@ -9,13 +9,11 @@ export const newId = () =>
     : `h-${Date.now()}-${Math.random().toString(16).slice(2)}`
 
 /**
- * Habit list for a month. A month without its own list inherits the latest
- * earlier list, but only for the current month or later: past months stay as
- * they were recorded.
+ * Habit list for a month. A month without its own list (no habit added, removed
+ * or moved in it) inherits the latest earlier list, also once it is in the past.
  */
-export function habitsForMonth(habits, mk, currentMk = monthKey()) {
+export function habitsForMonth(habits, mk) {
   if (habits.months[mk]) return habits.months[mk]
-  if (mk < currentMk) return []
   const earlier = Object.keys(habits.months)
     .filter((k) => k < mk)
     .sort()
@@ -110,7 +108,7 @@ export function moveHabit(habits, id, mk, delta) {
 /** Unchecked habits today. public/background.js repeats this for the toolbar badge. */
 export function remainingToday(habits, now = new Date()) {
   const today = dayKey(now)
-  return habitsForMonth(habits, monthKey(now), monthKey(now)).filter(
+  return habitsForMonth(habits, monthKey(now)).filter(
     (x) => !isChecked(habits, today, x.id),
   ).length
 }

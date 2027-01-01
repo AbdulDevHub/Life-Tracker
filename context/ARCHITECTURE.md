@@ -19,7 +19,7 @@ lt.settings { theme, tab, showBadge, reminders: { habits: off|daily|hourly, wate
 ```
 
 ## Rules worth knowing
-- A month with no habit list inherits the latest earlier list, but only for the current month or later (`habitsForMonth`). Edits copy the list into the month first.
+- A month with no habit list inherits the latest earlier list, including once it is in the past (`habitsForMonth`). Edits copy the list into the month first.
 - Title/colour edits apply to every month; removal applies from the viewed month onward, so history stays.
 - Check-offs are stored by habit id, not by month, so a habit's streak runs across month boundaries.
 - Import (`src/lib/importExport.js`): `parseImport` only accepts Life Tracker backups (`app: "life-tracker"`). Merge unions habits, check-offs, water logs per day and exercise entries by id. The one-time converter for the old Habit Tracker extension was removed after migration (see git history).

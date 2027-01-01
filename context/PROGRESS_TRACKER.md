@@ -21,6 +21,9 @@ Update "Current state", "In progress" and "Next steps" after meaningful work, an
 - Ideas the user may pick: sleep tab, mood/journal tab, focus timer, weekly review; exercise personal records, rest timer, workout templates.
 
 ## Session log
+### 2027-01-01
+- Fixed past months showing "No habits this month" when no habit was added, removed or moved in them (December 2026 went blank at New Year). `habitsForMonth` now inherits the latest earlier list for past months too; stored data is unchanged.
+
 ### 2026-12-05
 - Archer push-up no longer lists abs (catalogue). Added one-time data fixes (`features/exercise/fixes.js`, recorded in `exercise.fixes`); the first strips abs from past Archer push-up entries and favourites.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { badgeFor, bestStreak, earnedBadges } from "./habitLogic"
+import { addHabit, badgeFor, bestStreak, earnedBadges, habitsForMonth, removeHabit } from "./habitLogic"
 
 const habitsWith = (days, achievements = []) => ({
   checks: Object.fromEntries(days.map((d) => [d, { h1: true }])),
@@ -10,6 +10,25 @@ const run = (start, n) =>
     const d = new Date(2026, 0, start + i)
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
   })
+
+describe("habitsForMonth", () => {
+  const h1 = { id: "h1", title: "Read", color: "#fff" }
+  const habits = { months: { "2020-11": [h1] }, checks: { "2020-12-30": { h1: true } }, achievements: [] }
+
+  it("keeps an unedited month's habits after the month or year ends", () => {
+    expect(habitsForMonth(habits, "2020-12")).toEqual([h1])
+    expect(habitsForMonth(habits, "2021-01")).toEqual([h1])
+  })
+
+  it("leaves months before the first list empty", () => {
+    expect(habitsForMonth(habits, "2020-10")).toEqual([])
+  })
+
+  it("does not change an unedited past month when a later month is edited", () => {
+    expect(habitsForMonth(addHabit(habits, "2021-01", "Walk", "#000"), "2020-12")).toEqual([h1])
+    expect(habitsForMonth(removeHabit(habits, "h1", "2021-01"), "2020-12")).toEqual([h1])
+  })
+})
 
 describe("streak badges", () => {
   it("earns badges from past history, not only live ticks", () => {

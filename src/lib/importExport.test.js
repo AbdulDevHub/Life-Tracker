@@ -37,15 +37,16 @@ describe("backup import", () => {
 })
 
 describe("habit logic", () => {
-  it("inherits the latest list for the current and future months only", () => {
+  it("inherits the latest earlier list, also for past months", () => {
     const h = { ...defaultHabits(), months: { "2026-09": [{ id: "a" }] } }
-    expect(habitsForMonth(h, "2026-11", "2026-11")).toEqual([{ id: "a" }])
-    expect(habitsForMonth(h, "2026-10", "2026-11")).toEqual([])
+    expect(habitsForMonth(h, "2026-11")).toEqual([{ id: "a" }])
+    expect(habitsForMonth(h, "2026-10")).toEqual([{ id: "a" }])
+    expect(habitsForMonth(h, "2026-08")).toEqual([])
   })
 
-  it("adding a habit to an empty past month does not copy later habits", () => {
-    const h = { ...defaultHabits(), months: { "2020-01": [{ id: "old" }] } }
-    expect(addHabit(h, "2020-03", "New", "#fff").months["2020-03"].map((x) => x.title)).toEqual(["New"])
+  it("adding a habit to an unedited past month keeps its inherited habits, not later ones", () => {
+    const h = { ...defaultHabits(), months: { "2020-01": [{ id: "old", title: "Old" }], "2020-05": [{ id: "later", title: "Later" }] } }
+    expect(addHabit(h, "2020-03", "New", "#fff").months["2020-03"].map((x) => x.title)).toEqual(["Old", "New"])
   })
 
   it("counts streaks and milestones", () => {
