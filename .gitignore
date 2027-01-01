@@ -26,3 +26,6 @@ build
 
 # Playwright MCP output
 .playwright-mcp
+
+# Personal data exports
+life-tracker-backup-*.json
